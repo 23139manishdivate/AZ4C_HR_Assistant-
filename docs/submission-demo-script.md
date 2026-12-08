@@ -22,6 +22,8 @@ I split the handbook by numbered subsections so each rule stays with its heading
 
 **Show:** With Ollama running, set the endpoint and enable logs in PowerShell:
 
+**Command:** Configures this PowerShell window to use Ollama, then asks one handbook question and prints the answer and logs.
+
 ```powershell
 $env:LLM_BASE_URL = 'http://localhost:11434/v1'
 $env:LLM_MODEL = 'llama3.2'
@@ -41,6 +43,8 @@ Ollama answered from the retrieved handbook section. The log shows an accepted m
 
 **Show:** Run:
 
+**Command:** Asks about a gym benefit and prints the assistant's HR referral when the handbook has no answer.
+
 ```powershell
 @'
 from assistant import answer
@@ -55,6 +59,8 @@ The handbook says nothing about gym membership, so the assistant refers the empl
 ## 1:50–2:25 — Fallback safeguard
 
 **Show:** Run this question and keep the INFO/WARNING log visible:
+
+**Command:** Asks a question that can trigger the fallback; the log shows whether the answer was rejected and replaced with handbook text.
 
 ```powershell
 @'
@@ -72,6 +78,8 @@ The handbook says casual and earned leave cannot be combined; a holiday or weekl
 ## 2:25–3:00 — Tests and limitations
 
 **Show:** Disable the model for the fallback suite, then run the tests:
+
+**Command:** Clears model settings in this PowerShell window, then runs the full test suite without Ollama so the fallback path is checked.
 
 ```powershell
 Remove-Item Env:LLM_BASE_URL,Env:LLM_MODEL,Env:LLM_API_KEY -ErrorAction SilentlyContinue
