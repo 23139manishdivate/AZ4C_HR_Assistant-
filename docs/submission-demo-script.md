@@ -96,7 +96,7 @@ The LLM-disabled suite passes 38 tests through the fallback. The 30-question set
 
 **Say:**
 
-I started with BM25 because exact numbers and section labels matter, and its ranking is easy to inspect. I can compare hybrid search later on a separate test set. I used ChatGPT for handbook analysis, design discussion, and code review; I’ll explain these choices in my own words.
+I started with BM25 because exact numbers and section labels matter, and its ranking is easy to inspect. I can compare it with hybrid search on a separate test set. ChatGPT helped me analyze the handbook, compare design options, and review the code. My focus was to keep answers checkable against the source. Thank you for watching.
 
 ## Recording checklist
 
