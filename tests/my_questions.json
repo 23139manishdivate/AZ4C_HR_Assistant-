@@ -1,0 +1,270 @@
+[
+  {
+    "question": "How many casual leaves do I get in a year?",
+    "section": "4.1",
+    "answer": "6 days of casual leave per leave year.",
+    "must_include": [
+      "6"
+    ]
+  },
+  {
+    "question": "How many days of earned leave do employees get each year?",
+    "section": "4.2",
+    "answer": "15 days of earned leave per leave year.",
+    "must_include": [
+      "15"
+    ]
+  },
+  {
+    "question": "What is the current earned leave carry-forward limit? I heard it used to be 45 days.",
+    "section": "4.2",
+    "answer": "Up to 40 days can be carried forward; the older 45-day rule is superseded.",
+    "must_include": [
+      "40"
+    ]
+  },
+  {
+    "question": "When do I need a medical certificate for sick leave?",
+    "section": "4.3",
+    "answer": "A certificate is required for sick leave lasting more than 2 consecutive days.",
+    "must_include": [
+      "2",
+      "certificate"
+    ]
+  },
+  {
+    "question": "Can I combine casual and earned leave if a public holiday is between them?",
+    "section": "3.3",
+    "answer": "They generally cannot be combined; an intervening public holiday or weekly off does not break the rule.",
+    "must_include": [
+      "public holiday",
+      "weekly off"
+    ],
+    "must_include_any": [
+      [
+        "cannot be combined",
+        "can't be combined",
+        "not possible to combine",
+        "not allowed to combine"
+      ]
+    ]
+  },
+  {
+    "question": "How many days per week can I WFH?",
+    "section": "5.1",
+    "answer": "Up to 2 days a week, but not Thursday.",
+    "must_include": [
+      "2"
+    ]
+  },
+  {
+    "question": "Is Thursday an allowed work-from-home day?",
+    "section": "5.1",
+    "answer": "No. Thursday is the anchor day when everyone comes to the office.",
+    "must_include": [
+      "Thursday"
+    ],
+    "must_include_any": [
+      [
+        "office",
+        "not an allowed work-from-home day",
+        "not allowed to work from home"
+      ]
+    ]
+  },
+  {
+    "question": "Can a new joiner work remotely during their first month?",
+    "section": "5.1",
+    "answer": "New joiners work from the office for their first 4 weeks.",
+    "must_include": [
+      "4 weeks"
+    ]
+  },
+  {
+    "question": "What home internet allowance do I get if I WFH at least one day each week?",
+    "section": "5.3",
+    "answer": "₹750 per month; bills are not required.",
+    "must_include": [
+      "750"
+    ]
+  },
+  {
+    "question": "What is the hotel limit per night for grade G2 in Pune?",
+    "section": "6.2",
+    "answer": "₹4,500 per night for G2.",
+    "must_include": [
+      "4500"
+    ]
+  },
+  {
+    "question": "What notice period does a confirmed G2 employee serve?",
+    "section": "8.1",
+    "answer": "90 calendar days.",
+    "must_include": [
+      "90"
+    ]
+  },
+  {
+    "question": "What is the notice period for a grade G4 manager?",
+    "section": "8.1",
+    "answer": "120 days.",
+    "must_include": [
+      "120"
+    ]
+  },
+  {
+    "question": "At what expense amount do I need to attach a receipt?",
+    "section": "7.2",
+    "answer": "Attach a receipt for every expense of ₹250 or more.",
+    "must_include": [
+      "250"
+    ]
+  },
+  {
+    "question": "Is the mobile phone benefit a fixed amount or do I submit bills?",
+    "section": "7.4",
+    "answer": "It is a fixed ₹800 monthly allowance; no bills are needed.",
+    "must_include": [
+      "800"
+    ]
+  },
+  {
+    "question": "What is the sum insured under the parents' health policy?",
+    "section": "11.2",
+    "answer": "₹3,00,000 per year; the employee pays the premium.",
+    "must_include": [
+      "300000"
+    ]
+  },
+  {
+    "question": "How long is the probation period?",
+    "section": "13.1",
+    "answer": "3 months.",
+    "must_include": [
+      "3 months"
+    ]
+  },
+  {
+    "question": "Where should I report a suspected phishing email?",
+    "section": "15.2",
+    "answer": "Report it to the IT desk at once; do not investigate it yourself.",
+    "must_include": [
+      "IT desk"
+    ]
+  },
+  {
+    "question": "How far ahead must I apply for planned leave of more than three days?",
+    "section": "3.2",
+    "answer": "At least 5 working days in advance.",
+    "must_include": [
+      "5 working days"
+    ]
+  },
+  {
+    "question": "How do I apply for leave?",
+    "section": "3.2",
+    "answer": "Apply on the HR portal, choose the type and dates, add a reason, and submit.",
+    "must_include": [
+      "HR portal"
+    ]
+  },
+  {
+    "question": "How soon must I use a compensatory off after working on a weekly off?",
+    "section": "2.4",
+    "answer": "Use it within 30 days or it lapses.",
+    "must_include": [
+      "30 days"
+    ]
+  },
+  {
+    "question": "Do I earn comp off if my weekend work was not approved in advance?",
+    "section": "2.4",
+    "answer": "No. Weekend work without advance approval does not earn a compensatory off.",
+    "must_include": [],
+    "must_include_any": [
+      [
+        "approval",
+        "approved"
+      ],
+      [
+        "compensatory off",
+        "comp off"
+      ]
+    ]
+  },
+  {
+    "question": "If a public holiday falls on Sunday, does a weekend support-rota employee get compensatory off?",
+    "section": "10.1",
+    "answer": "Yes. The weekend support-rota exception earns compensatory off under section 2.4.",
+    "must_include": [
+      "compensatory off",
+      "2.4"
+    ]
+  },
+  {
+    "question": "Is the old work-from-home policy of four days with no anchor day still valid?",
+    "section": "5.1",
+    "answer": "No. The current limit is 2 days a week, and Thursday is the anchor day.",
+    "must_include": [
+      "2 days",
+      "Thursday"
+    ]
+  },
+  {
+    "question": "I heard all confirmed employees have a 75-day notice period. Is that current?",
+    "section": "8.1",
+    "answer": "No. Confirmed G1–G3 employees serve 90 days; the 75-day policy is superseded.",
+    "must_include": [
+      "90"
+    ]
+  },
+  {
+    "question": "When is my full and final settlement paid after my last day?",
+    "section": "8.3",
+    "answer": "Within 45 days of the last working day.",
+    "must_include": [
+      "45 days"
+    ]
+  },
+  {
+    "question": "How many unused earned leave days can be paid out when I leave?",
+    "section": "4.2",
+    "answer": "Up to 15 days, paid at basic salary.",
+    "must_include": [
+      "15 days",
+      "basic salary"
+    ]
+  },
+  {
+    "question": "Does life insurance equal twice my total CTC, including variable pay?",
+    "section": null,
+    "answer": "The handbook wording is ambiguous. Please ask HR.",
+    "must_include": [
+      "ask hr"
+    ]
+  },
+  {
+    "question": "Does the company pay for a gym membership?",
+    "section": null,
+    "answer": "The handbook does not cover this. Please ask HR.",
+    "must_include": [
+      "ask hr"
+    ]
+  },
+  {
+    "question": "What are the exact regional holidays for the Pune office this year?",
+    "section": null,
+    "answer": "The handbook does not list Pune's dates. Please ask HR.",
+    "must_include": [
+      "ask hr"
+    ]
+  },
+  {
+    "question": "Is there a free bus from the railway station to the office?",
+    "section": null,
+    "answer": "The handbook does not cover this. Please ask HR.",
+    "must_include": [
+      "ask hr"
+    ]
+  }
+]
