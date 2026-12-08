@@ -1,136 +1,78 @@
-# AZ4C Campus Assignment, Level 4: HR policy assistant
+# HR Handbook Assistant
 
-Welcome. This is the level 4 problem in AZ4C's campus drive. It should take **about 15 to 20 hours**, and you have
-**4 days** to submit it. You only need free tools: Python 3.10 or newer, Git and a GitHub account. A free local
-model (Ollama) is optional.
+A retrieval-based assistant for answering employee questions from the current HR handbook. It returns the handbook section used for a supported answer and asks the employee to contact HR when the handbook does not provide enough evidence.
 
-Level 4 is hard on purpose. **An unfinished solution with clear reasoning can score more than a finished level 1.**
-If you run out of time, stop, and write down what works, what doesn't, and what you would do next.
+## How it works
 
-> **Keep the `assistant` folder and its function names as they are.** Our hidden tests run your code through
-> them, so a renamed or moved folder can't be graded. Add your own files and modules around them. We grade
-> one problem: if you started another level first, delete that level's folder before you hand in.
+1. `load_handbook()` loads the generated handbook. The parser splits it into numbered subsections and keeps each section's text, tables, and procedures together. Appendix A is excluded because it contains superseded policies.
+2. BM25 ranks sections using the question's terms. Synonym and abbreviation expansion helps match terms such as `WFH`, `CTC`, and `comp off` to handbook language.
+3. When an OpenAI-compatible model is configured, the assistant sends only the best matching excerpts and asks for a JSON answer with a section citation.
+4. The response checks reject invalid output, unsupported numbers, and citations outside the top-ranked evidence. Short or selected incomplete or contradictory answers use an extractive fallback. Unsupported or ambiguous questions receive an HR referral.
 
-## The business problem
+The assistant uses lexical BM25 retrieval; it does not currently use embeddings or hybrid search. See [RESEARCH.md](RESEARCH.md) for the design comparison and evaluation caveats.
 
-Tarangini Softworks (a made-up company) has 1,200 employees and a long employee handbook: 25 chapters, over 100
-numbered sections, tables and appendices. Every day HR answers
-the same questions: "How many leaves do I have?", "Can I work from home on Friday?", "What is the hotel limit in
-Pune?". The answers are all in the handbook, but nobody reads it.
+## Setup
 
-HR wants an assistant that:
+Use the invitation email address to generate your personalized handbook. Do not commit the generated files.
 
-1. answers **only from the handbook**, never from general knowledge;
-2. says **which section** the answer comes from (for example "4.2 Earned leave"), so people can check it;
-3. replies **"Please ask HR"** when the handbook doesn't cover the question, instead of guessing.
-
-A wrong answer here is worse than no answer: an employee who is told the wrong notice period can lose money.
-
-## Get started
-
-```bash
-python data/generate.py --me your.email@example.com   # use the email your invitation was sent to
-pip install -r requirements.txt
-python -m pytest            # the sample tests: they fail until you write your code
+```powershell
+python data/generate.py --me <your-invitation-email>
+python -m pip install -r requirements.txt
 ```
 
-`generate.py` makes **your own** `data/handbook.md` and `data/sample_qa.json`. Every student's handbook has
-different numbers, so please use the email your invitation was sent to.
+Run the assistant from the project root:
 
-Read the handbook before you write code. Look for the tricky parts: an old policy replaced by a new one, exceptions,
-tables, sections that look alike, worked examples.
+```powershell
+@'
+from assistant import answer
+print(answer("How many earned leave days can be carried forward?"))
+print(answer("Does the company pay for a gym membership?"))
+'@ | python -
+```
 
-## Step 1: research first (RESEARCH.md)
-
-Before you build, find out how this is usually done, and fill in `RESEARCH.md` (one page). Compare at least:
-
-- **Chunking:** how to split a long document (by heading, by fixed size, with overlap...). What goes wrong with each?
-- **Retrieval:** keyword search (for example BM25), vector search (embeddings), and hybrid (both). Which fits a
-  handbook full of numbers and section names?
-- **Stopping made-up answers:** how does your assistant know when the handbook doesn't answer the question?
-- **Your test set:** write **at least 20 questions** with the right answer and section (include some the handbook
-  does not cover, and some phrased differently from the handbook). Report your own accuracy on them.
-
-## Step 2: build the assistant
-
-Write `answer(question)` in `assistant/qa.py`. Its docstring is the contract:
+The result has this shape:
 
 ```python
-answer("How many earned leaves do I get?")
-# {"answer": "You get 18 days of earned leave a year.", "section": "4.2 Earned leave"}
-
-answer("Does the company pay for my gym?")
-# {"answer": "The handbook does not cover this. Please ask HR.", "section": None}
+{"answer": "...", "section": "..."}
 ```
 
-You choose the method. Some options:
+When evidence is insufficient, `section` is `None` and the answer asks the employee to contact HR.
 
-- **No model:** keyword retrieval plus rules to pull out the right sentence. Free, fast, and you can explain every
-  answer.
-- **With a model:** retrieve the right sections, then ask a model to answer from them only. `assistant/llm.py` calls
-  any OpenAI-compatible endpoint (Ollama on your laptop is free; Azure for Students also works). Read its docstring.
+## Optional local model
 
-You may use any library (list it in `requirements.txt`). Two rules:
+The answer path works without a model by using the extractive fallback. To use Ollama, install it and download a model such as `llama3.2`:
 
-- Always read the handbook with `load_handbook()`: we test on a handbook you have not seen (same sections, different
-  numbers), so answers typed into your code will be wrong.
-- We test with **our own model settings** (`LLM_BASE_URL`, `LLM_MODEL`, `LLM_API_KEY`), so don't hard-code yours, and
-  never commit an API key.
-
-## Deliverables
-
-1. A **public GitHub repository** with your code, your own tests in `tests/`, and this README with your notes below.
-2. `RESEARCH.md`, filled in.
-3. A **video of at most 5 minutes** (screen and voice): run your assistant on a few questions, including one it
-   should refuse, and explain one design choice in your own words. Upload it unlisted to YouTube, Loom or Google
-   Drive.
-
-## How we score (100 points, plus a level 4 bonus of 15)
-
-| Part | Points |
-| --- | --- |
-| Hidden tests: 30 questions on a handbook you haven't seen (right fact, right section, "ask HR" when it isn't there) | 50 |
-| RESEARCH.md: what you compared, what you chose and why, your accuracy on your own test set | 15 |
-| Video | 15 |
-| Code quality | 10 |
-| Your own tests | 5 |
-| README notes and an honest AI-use note | 5 |
-
-In the hidden tests, **a made-up answer to a question the handbook doesn't cover costs you points**; "Please ask HR"
-does not. Some questions are phrased differently from the handbook, some have two parts, and some try to trick the
-assistant.
-
-## Rules
-
-- Your own work. AI tools (ChatGPT, Copilot, others) are allowed: say how you used them in your notes. Be honest: it
-  counts, and you must be able to explain your code in the video.
-- Don't edit the generated data files. Don't commit API keys.
-
-## Submit
-
-Push your work to a public GitHub repository, then use the submit link in your invitation email to send us the
-repository link and the video link before the deadline.
-
-## Your notes
-
-### How to run
-
-Generate your personalized handbook with the email address from your invitation, then install the listed dependency and run the sample suite:
-
-```bash
-python data/generate.py --me <your-invitation-email>
-pip install -r requirements.txt
-python -m pytest
+```powershell
+ollama run llama3.2
 ```
 
-The assistant uses the generated handbook through `load_handbook()`. To use an OpenAI-compatible model, set `LLM_BASE_URL`, `LLM_MODEL`, and, when required, `LLM_API_KEY`; the answer path also has a local extractive fallback. Never commit invitation details, generated handbook data, or API keys.
+Keep Ollama running. In another PowerShell window, set the OpenAI-compatible endpoint and model before running the assistant:
 
-### Design notes
+```powershell
+$env:LLM_BASE_URL = 'http://localhost:11434/v1'
+$env:LLM_MODEL = 'llama3.2'
+```
 
-The handbook is parsed into current numbered subsections. Tables and procedures stay with their section, and Appendix A is excluded because it contains superseded policies. BM25 retrieves candidate sections using exact terms, numbers, and abbreviation expansions; when configured, the model answers only from those excerpts. Unsupported or ambiguous questions should receive “Please ask HR.”
+Ollama does not require `LLM_API_KEY`. For other providers, configure `LLM_BASE_URL`, `LLM_MODEL`, and `LLM_API_KEY` in the environment. Never put API keys in source code or commit them.
 
-The main challenge is balancing paraphrase matching with precise numbers, section citations, exceptions, and refusal behavior. A 30-question set in `tests/my_questions.json` checks these cases. More time could be used to measure retrieval variants and improve handling of queries that need evidence from multiple sections.
+## Tests and current evaluation
 
-### AI-use note
+```powershell
+python -m pytest -q
+```
 
-I used ChatGPT to help analyze the handbook, compare retrieval and chunking choices, draft this research note, and implement/review the assistant. I will review the code and be prepared to explain the design and its limitations in the submission video.
+The latest LLM-disabled full run passed **38 tests**. The 30-question set in `tests/my_questions.json` also passed with Ollama `llama3.2`; that run used both model-generated answers and the extractive fallback. It is not a pure model accuracy score. These questions were used during development, so their results are not an independent holdout estimate. See [RESEARCH.md](RESEARCH.md) for more detail.
+
+## Repository contents
+
+- `assistant/`: handbook parsing, BM25 retrieval, answer generation, and fallback behavior.
+- `data/generate.py`: assignment-provided personalized data generator.
+- `tests/`: starter checks and the development question set.
+- `RESEARCH.md`: chunking and retrieval choices, refusal strategy, and evaluation notes.
+- [`docs/submission-demo-script.md`](docs/submission-demo-script.md): timed outline for the screen-and-voice submission video.
+
+Generated handbook data, generated sample answers, local environment files, and the starter ZIP are excluded by `.gitignore`.
+
+## AI-use note
+
+ChatGPT was used to help analyze the handbook, compare design options, and implement and review parts of the assistant. The implementation and test behavior should be reviewed and understood before submission.
